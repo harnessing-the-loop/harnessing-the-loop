@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { IssueComments } from "@/components/site/issue-comments";
 import { ArticleBody } from "@/components/site/article-body";
 import { Arrow } from "@/components/site/icons";
 import { ReplicationPreview } from "@/components/site/replication-preview";
@@ -65,6 +66,11 @@ function IssuePage() {
 
       <ArticleBody markdown={issue.body} />
 
+      <Section label="Comments" id="issue-comments">
+        <p>Share how you’d score this task or what you’d change about the experiment.</p>
+        <IssueComments />
+      </Section>
+
       {experiment ? (
         <Section label="Replicate this experiment" id="issue-experiment">
           <ReplicationPreview />
@@ -74,14 +80,14 @@ function IssuePage() {
             hash="runs"
             className="cta"
           >
-            View pilot results <Arrow />
+            View published results for all seven harnesses <Arrow />
           </Link>
         </Section>
       ) : null}
 
       <section className="section" aria-labelledby="issue-sources">
         <h2 id="issue-sources" className="meta muted">
-          Sources linked in this draft
+          Sources
         </h2>
         <ol className="sources">
           {issue.sources.map((source) => (

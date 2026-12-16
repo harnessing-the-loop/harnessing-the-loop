@@ -46,6 +46,60 @@ The Codex follow-up uses the local Responses bridge. It omits Anthropic thinking
 
 ## Local website progress
 
-Start the website dev server and open Issue 001's replication block. With no model credentials configured, **Replay local comparison** streams saved artifacts and verdicts so the interface can be tested without provider calls.
+Start the website dev server and open Issue 001’s replication block. With no runner configuration, **Replay local comparison** streams saved artifacts and verdicts for the harnesses you select.
 
-For paid local execution, start the dev server bound to `127.0.0.1` with `WORKSPACE_BENCH_TASK_DIR` pointing to the imported task and `ANTHROPIC_API_KEY` set in the server process. Both local Docker images must be available. The block shows **Run local comparison** in this mode. The server starts one comparison, streams each executor report when collected, and queues each available report for the official judge. The API key stays in the server and model proxy processes. The production build does not expose the dev endpoint.
+To test local sign-in and key entry using saved outputs, start Vite on loopback with `LOCAL_EXPERIMENT_PASSWORD` set to a local test password and `LOCAL_EXPERIMENT_TEST=1`. Sign in with that password and enter a dummy key with the `sk-ant-` prefix and at least 12 letters or digits after it. This mode makes zero provider calls.
+
+For paid local execution, start Vite on loopback with `LOCAL_EXPERIMENT_PASSWORD` set, `WORKSPACE_BENCH_TASK_DIR` pointing to the imported task, and `LOCAL_EXPERIMENT_TEST` unset. Both local Docker images must be available. Sign in, select your harnesses, and enter your Anthropic API key directly in the runner. The key is sent to the local server with the run request and passed to the executor and judge over standard input. The browser clears its input when the run starts. The stream returns only the selected harnesses’ reports and verdicts.
+
+The password gate is for the local preview. The production build does not expose the dev endpoint.
+
+## Hosted staging
+
+The site uses a Google web application OAuth client with redirect URI
+`https://harnessingtheloop.com/api/hosted-experiment/google/callback`. Keep the
+Google Auth Platform audience in Testing while verifying the integration. Configure
+`HLT_GOOGLE_CLIENT_ID` and `HLT_GOOGLE_CLIENT_SECRET` on the web server.
+
+Run `node website/hosted-worker.ts` from the checkout on the private runner host
+with Node 24, both Docker images, and the imported task directory set via
+`WORKSPACE_BENCH_TASK_DIR`. The worker defaults to `127.0.0.1:41874`; set
+`HLT_WORKER_HOST` only if the web server needs a separate private interface.
+Set `HLT_RUNNER_URL` on the web server to that worker's internal `/run` URL and
+configure the same secret `HLT_RUNNER_TOKEN` on both services. Keep this listener
+off the public ingress and protect traffic between services.
+
+The hosted worker starts the executor and judge containers with no network
+interfaces beyond loopback. A mounted Unix socket connects a relay in each
+container to its token-scoped model proxy on the host. The local Docker
+Desktop runner continues to use its loopback host proxy by default.
+
+The private Google staging callback is
+`http://localhost:41876/api/hosted-experiment/google/callback`. In an SSH tunnel
+or a local preview, set `HLT_STAGING_ORIGIN=http://localhost:41876`. Set
+`HLT_STAGING_FIXTURE=1` only with a fixture worker that returns saved results.
+The web service keeps OAuth state and sessions in-process, so use a single
+replica for staging. A restart expires existing sessions. Use a disposable
+staging account to verify Google login and sign-out, then run two harnesses
+with a fresh test key and verify the reports and verdicts are scoped to that
+selection.
+
+On-site Issue 001 comments use the same Google sign-in. Set
+`HLT_COMMENTS_FILE` to an absolute file path in an existing writable directory
+on persistent storage for the Node web service. Back up the file with the
+site's data. Comment text and timestamps are public. The service does not
+publish commenters' Google account details.
+
+## Production deployment
+
+On the VPS, the private systemd runner serves its HTTP API over a host-only
+Unix socket. Set `HLT_WORKER_SOCKET` on the worker and mount its socket directory
+read-only into the web pod. Set `HLT_RUNNER_SOCKET` in the pod to the socket
+path it sees, and provide `HLT_RUNNER_TOKEN` to both services. The worker
+connects to each sandbox using a separate per-run Unix socket.
+
+Mount the persistent comments directory into the web pod and set
+`HLT_COMMENTS_FILE` inside that mount. Keep one web replica while Google sign-in
+state and posting limits are held in memory. Confirm the article and privacy
+page load, Google redirects back to the public domain, the comment form opens
+for a signed-in reader, and the runner reports ready before making a paid test.

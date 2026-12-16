@@ -5,7 +5,7 @@ import { ISSUES } from "@/content/issues";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/research/")({
-  head: () => seo("Research", "Issues of Harnessing the Loop. Issue 001 is available as a draft."),
+  head: () => seo("Research", "Issues of Harnessing the Loop. Read Issue 001 and explore the recorded pilot."),
   component: ResearchIndex,
 });
 

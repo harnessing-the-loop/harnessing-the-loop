@@ -15,7 +15,7 @@ export function ExperimentEvidence() {
     <div className="experiment-evidence">
       <details>
         <summary>Inputs</summary>
-        <div className="experiment-evidence-body">
+        <div className="experiment-evidence-body" id="experiment-inputs">
           <h3 className="meta muted">Exact task prompt</h3>
           <blockquote>{evidence.taskPrompt}</blockquote>
           <dl className="experiment-evidence-parameters">
@@ -55,7 +55,7 @@ export function ExperimentEvidence() {
         <summary>
           Rubric <span className="muted">21 checks</span>
         </summary>
-        <div className="experiment-evidence-body">
+        <div className="experiment-evidence-body" id="experiment-rubric">
           <p>
             These are the published checks. A separate Claude Code judge used Claude Sonnet 5.5.
           </p>
@@ -73,9 +73,9 @@ export function ExperimentEvidence() {
 
       <details>
         <summary>
-          Outputs and verdicts <span className="muted">7 harnesses</span>
+          Published outputs and verdicts <span className="muted">7 harnesses</span>
         </summary>
-        <div className="experiment-evidence-body">
+        <div className="experiment-evidence-body" id="experiment-outputs">
           <label htmlFor={selectorId} className="meta muted">
             Recorded run
           </label>

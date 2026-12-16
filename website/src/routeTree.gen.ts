@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CRouteImport } from './routes/c'
 import { Route as MethodologyRouteImport } from './routes/methodology'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ExperimentsIndexRouteImport } from './routes/experiments.index'
 import { Route as ExperimentsExperimentIdRouteImport } from './routes/experiments.$experimentId'
 import { Route as ResearchIndexRouteImport } from './routes/research.index'
@@ -36,6 +37,11 @@ const CRoute = CRouteImport.update({
 const MethodologyRoute = MethodologyRouteImport.update({
   id: '/methodology',
   path: '/methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExperimentsIndexRoute = ExperimentsIndexRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/c': typeof CRoute
   '/methodology': typeof MethodologyRoute
+  '/privacy': typeof PrivacyRoute
   '/experiments/$experimentId': typeof ExperimentsExperimentIdRoute
   '/research/$issueId': typeof ResearchIssueIdRoute
   '/experiments/': typeof ExperimentsIndexRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/c': typeof CRoute
   '/methodology': typeof MethodologyRoute
+  '/privacy': typeof PrivacyRoute
   '/experiments/$experimentId': typeof ExperimentsExperimentIdRoute
   '/research/$issueId': typeof ResearchIssueIdRoute
   '/experiments': typeof ExperimentsIndexRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/c': typeof CRoute
   '/methodology': typeof MethodologyRoute
+  '/privacy': typeof PrivacyRoute
   '/experiments/$experimentId': typeof ExperimentsExperimentIdRoute
   '/research/$issueId': typeof ResearchIssueIdRoute
   '/experiments/': typeof ExperimentsIndexRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/c'
     | '/methodology'
+    | '/privacy'
     | '/experiments/$experimentId'
     | '/research/$issueId'
     | '/experiments/'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/c'
     | '/methodology'
+    | '/privacy'
     | '/experiments/$experimentId'
     | '/research/$issueId'
     | '/experiments'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/c'
     | '/methodology'
+    | '/privacy'
     | '/experiments/$experimentId'
     | '/research/$issueId'
     | '/experiments/'
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   CRoute: typeof CRoute
   MethodologyRoute: typeof MethodologyRoute
+  PrivacyRoute: typeof PrivacyRoute
   ExperimentsExperimentIdRoute: typeof ExperimentsExperimentIdRoute
   ResearchIssueIdRoute: typeof ResearchIssueIdRoute
   ExperimentsIndexRoute: typeof ExperimentsIndexRoute
@@ -162,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/methodology'
       fullPath: '/methodology'
       preLoaderRoute: typeof MethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/experiments/': {
@@ -200,6 +220,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   CRoute: CRoute,
   MethodologyRoute: MethodologyRoute,
+  PrivacyRoute: PrivacyRoute,
   ExperimentsExperimentIdRoute: ExperimentsExperimentIdRoute,
   ResearchIssueIdRoute: ResearchIssueIdRoute,
   ExperimentsIndexRoute: ExperimentsIndexRoute,

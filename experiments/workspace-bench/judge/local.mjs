@@ -4,6 +4,7 @@ import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
+import { startSandboxTransport } from "../../001/proxy/sandbox-transport.mjs";
 import { createComparisonProxy } from "../../001/proxy/server.mjs";
 
 const [taskDir, resultsFile] = process.argv.slice(2).map(item => resolve(item));
@@ -34,9 +35,7 @@ const proxy = createComparisonProxy({
   apiKey: key.trim(),
   model, maxRequests: successful.length * 22, maxOutputTokens: 8192, ttlMs: 900_000,
 });
-proxy.server.listen(0, "127.0.0.1");
-await once(proxy.server, "listening");
-const port = proxy.server.address().port;
+const transport = await startSandboxTransport(proxy.server, dir);
 
 try {
   const mounts = [];
@@ -52,16 +51,19 @@ try {
   }
   const docker = spawn("docker", [
     "run", "--rm", "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+    ...transport.dockerArgs,
     "--tmpfs", "/tmp:rw,mode=1777", "--tmpfs", "/home/runner:rw,uid=1000,gid=1000,mode=0700",
     "--mount", `type=bind,src=${cases},dst=/cases`,
     "--mount", `type=bind,src=${join(taskDir, "workspace")},dst=/original/data,readonly`,
     ...mounts, "-e", "JUDGE_MODEL", "-e", "JUDGE_BASE_URL", "-e", "JUDGE_API_KEY",
     "-e", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+    ...(transport.command.length ? ["--entrypoint", "node"] : []),
     "harnessing-the-loop/workspace-bench-judge:dev",
+    ...(transport.command.length ? [...transport.command, "/usr/local/bin/python", "/opt/workspace-bench/evaluation/src/agent_as_a_judge.py"] : []),
     "--task-dir", "/cases", "--eval-yaml", "/opt/workspace-bench/evaluation/runs/judge.yaml",
     "--parallel", "--workers", "3", "--max-retries", "1",
   ], {
-    env: { ...process.env, JUDGE_MODEL: model, JUDGE_BASE_URL: `http://host.docker.internal:${port}`, JUDGE_API_KEY: proxy.token },
+    env: { ...process.env, JUDGE_MODEL: model, JUDGE_BASE_URL: transport.origin, JUDGE_API_KEY: proxy.token },
     stdio: ["ignore", "pipe", "pipe"],
   });
   const clean = chunk => String(chunk).replaceAll(proxy.token, "[comparison token]");

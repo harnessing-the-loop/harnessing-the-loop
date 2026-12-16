@@ -4,12 +4,12 @@ import { findIssue } from "@/content/issues";
 describe("issue 001", () => {
   const issue = findIssue("001");
 
-  it("keeps the harness study title, standfirst and draft label", () => {
+  it("keeps the harness study title, standfirst and published label", () => {
     expect(issue?.title).toBe("Same model, different harness");
     expect(issue?.standfirst).toBe(
       "Seven harnesses missed the same benchmark check. I opened the source files to see what they’d missed.",
     );
-    expect(issue?.state).toBe("Draft");
+    expect(issue?.state).toBe("Published");
   });
 
   it("lists each linked primary source once", () => {

@@ -31,9 +31,9 @@ export function ReplicationPreview() {
         </div>
       </fieldset>
       <p className="muted" role="status">
-        {selected.length} selected{!import.meta.env.DEV && " · Hosted runs planned"}
+        {selected.length} selected
       </p>
-      {import.meta.env.DEV && <LiveComparison selected={selected} />}
+      <LiveComparison selected={selected} />
     </>
   );
 }

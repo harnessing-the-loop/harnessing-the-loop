@@ -1,7 +1,7 @@
 import { Children, isValidElement, type ReactNode } from "react";
 import Markdown from "react-markdown";
 import { Task3Results } from "@/components/site/task-3-results";
-import { JudgeFigure, SetupFigure } from "@/components/site/experiment-figures";
+import { ExperimentFlow } from "@/components/site/experiment-figures";
 
 function textOf(node: ReactNode): string {
   return Children.toArray(node)
@@ -25,11 +25,10 @@ export function slugify(text: string): string {
 export function ArticleBody({ markdown }: { markdown: string }) {
   return (
     <div className="prose">
-      {markdown.split(/<!-- issue-figure:(setup|judge|results) -->/).map((part, index) => {
+      {markdown.split(/<!-- issue-figure:(flow|results) -->/).map((part, index) => {
         if (index % 2 === 1) {
           if (part === "results") return <Task3Results key={index} />;
-          if (part === "setup") return <SetupFigure key={index} />;
-          return <JudgeFigure key={index} />;
+          return <ExperimentFlow key={index} />;
         }
         return (
           <Markdown

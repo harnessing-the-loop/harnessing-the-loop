@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
+import { startSandboxTransport } from "./sandbox-transport.mjs";
 import { createComparisonProxy } from "./server.mjs";
 
 const model = "claude-opus-5-5";
@@ -42,9 +43,7 @@ const proxy = createComparisonProxy({
   bridgeAnthropicResponses: selected.includes("codex"),
   onUpstream: (request) => requests.push({ harness: current, ...request }),
 });
-proxy.server.listen(0, "127.0.0.1");
-await once(proxy.server, "listening");
-const port = proxy.server.address().port;
+const transport = await startSandboxTransport(proxy.server, dir);
 
 try {
   const request = join(dir, "request.json");
@@ -61,6 +60,7 @@ try {
   }
   const child = spawn("docker", [
     "run", "--rm", "--read-only", "--cap-drop", "ALL",
+    ...transport.dockerArgs,
     "--security-opt", "no-new-privileges",
     "--tmpfs", "/work:rw,uid=1000,gid=1000,mode=0700",
     "--tmpfs", "/tmp:rw,mode=1777",
@@ -70,9 +70,10 @@ try {
     "-e", "EXPERIMENT_PROXY_ORIGIN", "-e", "EXPERIMENT_PROXY_TOKEN", "-e", "EXPERIMENT_MODEL",
     "-e", "EXPERIMENT_USE_OUTER_SANDBOX", "-e", "EXPERIMENT_BENCHMARK_OUTPUT",
     "--entrypoint", "node",
-    "harnessing-the-loop/experiment-001-sandbox:dev", "/experiment-code/run.mjs",
+    "harnessing-the-loop/experiment-001-sandbox:dev",
+    ...(transport.command.length ? [...transport.command, "node"] : []), "/experiment-code/run.mjs",
   ], {
-    env: { ...process.env, EXPERIMENT_PROXY_ORIGIN: `http://host.docker.internal:${port}`,
+    env: { ...process.env, EXPERIMENT_PROXY_ORIGIN: transport.origin,
       EXPERIMENT_PROXY_TOKEN: proxy.token, EXPERIMENT_MODEL: model,
       EXPERIMENT_USE_OUTER_SANDBOX: selected.includes("codex") ? "1" : "0",
       ...(benchmarkOutput ? { EXPERIMENT_BENCHMARK_OUTPUT: benchmarkOutput } : {}) },

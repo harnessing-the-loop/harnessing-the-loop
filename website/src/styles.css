@@ -1238,14 +1238,93 @@ th:first-child {
 .experiment-figure figcaption {
   margin-bottom: 20px;
 }
-.experiment-figure-image {
-  display: block;
-}
-.experiment-figure-image img {
+.experiment-flow-art {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius);
+  aspect-ratio: 2.2 / 1;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border: 1px solid var(--line);
+}
+
+.experiment-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 22fr) minmax(0, 32fr);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.experiment-flow-stage {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.experiment-flow-judge {
+  border-top: 2px solid var(--accent);
+}
+
+.experiment-flow-stage h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.experiment-flow-stage p {
+  margin: 0.25rem 0 0.7rem;
+}
+
+.experiment-flow-stage ul {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.experiment-flow-stage li + li {
+  margin-top: 0.25rem;
+}
+
+.experiment-flow-stage a {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.experiment-flow-handoff {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.experiment-flow a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.experiment-flow-arrow {
+  color: var(--muted);
+}
+
+.experiment-flow-arrow::before {
+  content: "→";
+  font-size: 1.4rem;
+}
+
+@media (max-width: 650px) {
+  .experiment-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .experiment-flow-arrow::before {
+    content: "↓";
+  }
 }
 
 .task-results {
@@ -1422,4 +1501,65 @@ th:first-child {
   color: var(--muted);
   font-size: 0.85rem;
   line-height: 1.55;
+}
+
+.live-credentials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.live-credentials label {
+  display: grid;
+  gap: 0.35rem;
+  flex: 1 1 15rem;
+}
+
+.live-credentials input {
+  width: 100%;
+}
+
+.live-comparison-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+#your-run-results {
+  margin-top: 1.25rem;
+  scroll-margin-top: 5rem;
+}
+
+.issue-comments ol {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.issue-comments li {
+  border-bottom: 1px solid var(--line);
+  padding-block: 0.75rem;
+}
+
+.issue-comments li p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.issue-comments label,
+.issue-comments textarea {
+  display: block;
+}
+
+.issue-comments textarea {
+  width: min(100%, 42rem);
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
 }

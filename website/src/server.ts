@@ -1,6 +1,7 @@
 import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
+import { handleHostedExperiment } from "./lib/hosted-experiment.server";
 import { renderErrorPage } from "./lib/error-page";
 
 type ServerEntry = {
@@ -50,6 +51,8 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const experiment = await handleHostedExperiment(request);
+      if (experiment) return experiment;
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

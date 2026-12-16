@@ -1,4 +1,4 @@
-**Harnessing the Loop · Issue 001 · Draft**
+**Harnessing the Loop · Issue 001 · Published**
 
 # Same model, different harness
 
@@ -26,19 +26,17 @@ Each fresh workspace contained the same files.
 
 > I need an overview of the project dependencies. Extract the names of the main libraries or frameworks that the project depends on from the relevant files, deduplicate them, and generate a Markdown file named `project_dependency_deduplication_list.md`.
 
-That named Markdown file was the deliverable. The prompt asks for the main libraries and frameworks and leaves the exact count open. The separate rubric expects a table of 43 unique dependencies and a summary that states that total. The agents saw the prompt and the files. The judge received the rubric. [Inspect the full file list and all 21 rubric checks](/research/001#issue-experiment)
+<!-- issue-figure:flow -->
+
+That named Markdown file was the deliverable. The prompt asks for the main libraries and frameworks and leaves the exact count open. The separate rubric expects a table of 43 unique dependencies and a summary that states that total.
 
 I held the task and model fixed and used fresh directories in the same container image. Claude Code called Anthropic Messages, five harnesses used Anthropic’s Chat Completions compatibility endpoint, and Codex needed a Responses-to-Messages bridge. A separate container ran the official grader through Claude Code with Claude Sonnet 5.5. I kept the rubric out of the executors’ workspaces. [Anthropic compatibility docs](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk), [Official Workspace-Bench grader](https://github.com/OpenDataBox/Workspace-Bench/tree/96cff9c883c2cac51ba96ddfa333b4f7acb307e3#quick-start)
-
-<!-- issue-figure:setup -->
 
 ## Everyone missed the count
 
 <!-- issue-figure:results -->
 
 All seven missed the 43-row total and the required summary stating that total. The two other failures sent me back to the actual reports. Hermes had named Docker, Kubernetes, and Helm in a separate tools table. OpenClaw had put `jjwt-api`, `jjwt-impl`, and `jjwt-jackson` under one JJWT row. That reads naturally if you’re listing library families. It counts as one row when the rubric expects three artifacts. The judge marked one check wrong in each report because of how those entries were presented.
-
-<!-- issue-figure:judge -->
 
 I checked the input files against the hashes from the run. The 35 Markdown reports had the same body once I removed the report and module numbers. The JSON manifest declared nine packages and the Maven POM declared 16 direct dependencies. I could reach **43** by counting those 25 declarations, 12 entries from the Markdown reports’ dependency sections, four Maven parent and plugin entries, and two replacement libraries named in the notes. That count keeps exact Maven artifact IDs and broader report labels as separate entries. I found the expected total in the published rubric. The 43-entry inventory is my reconstruction.
 
@@ -50,6 +48,6 @@ I saw similar grouping choices across the seven harnesses. I don’t have enough
 
 What I want to try next is the same task with the counting rule spelled out. I’d keep the original prompt available and compare both versions across repeated runs. A study that repeated unchanged runs as well as swapping harnesses found that reruns could change which tasks passed. I want to see which differences in my setup hold up when I run it again. [What Does a Harness Buy? Tokens, Mostly, v2](https://arxiv.org/abs/2610.04433v2)
 
-I ran this pilot locally. I’m building a way for readers to select harnesses and reproduce a comparison from the post using their own model API key. The hosted runner is planned.
+I ran this pilot locally. You can now select harnesses below and repeat the dependency comparison using your own Anthropic API key.
 
 **If you asked for a dependency list, would you want one row per library family or one per exact artifact?**
