@@ -160,34 +160,34 @@
    Tokens and type scale are the approved baseline, kept in the owner's hex
    values. They intentionally override the template's --accent and --muted.
    ========================================================================== */
-/* Self-hosted fonts; the files are the pointers in src/assets/fonts. */
+/* Self-hosted Latin font files from Fontsource 5.3.2. */
 @font-face {
   font-family: "Inter";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/__l5e/assets-v1/4ffad8d8-c1c6-4acb-905e-73f1cbd7c99a/inter-latin-400-normal.woff2") format("woff2");
+  src: url("./assets/fonts/inter-latin-400-normal.woff2") format("woff2");
 }
 @font-face {
   font-family: "Inter";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("/__l5e/assets-v1/dad3066e-b2d2-45d3-93b8-35eb4e71675c/inter-latin-600-normal.woff2") format("woff2");
+  src: url("./assets/fonts/inter-latin-600-normal.woff2") format("woff2");
 }
 @font-face {
   font-family: "Inter";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/__l5e/assets-v1/96fc083c-b9e1-4eeb-801f-8790a82ed5f3/inter-latin-700-normal.woff2") format("woff2");
+  src: url("./assets/fonts/inter-latin-700-normal.woff2") format("woff2");
 }
 @font-face {
   font-family: "IBM Plex Mono";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("/__l5e/assets-v1/86ca6b6c-e422-4da8-b435-878775d459ce/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  src: url("./assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
 }
 :root {
   color-scheme: dark;
