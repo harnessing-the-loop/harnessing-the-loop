@@ -1,0 +1,11 @@
+{
+  "name": "harnessing-the-loop-sandbox",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.348",
+    "@mariozechner/pi-coding-agent": "0.73.1",
+    "@openai/codex": "0.178.0",
+    "@opencode/cli": "2.5.1",
+    "openclaw": "2026.12.12"
+  }
+}

@@ -1,0 +1,627 @@
+{
+  "task": 3,
+  "judgeModel": "claude-sonnet-5-5",
+  "dockerExitCode": 0,
+  "results": [
+    {
+      "harness": "opencode",
+      "execution": "completed",
+      "artifactPath": "project_dependency_deduplication_list.md",
+      "judgeError": null,
+      "checks": [
+        {
+          "index": 0,
+          "type": "Basic Evaluation",
+          "rubric": "Was the output file `project_dependency_deduplication_list.md` created?",
+          "verdict": "pass",
+          "evidence": "candidate_output contains a file matching *dedup*.md with the dependency list."
+        },
+        {
+          "index": 1,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the table in the output file contain exactly 43 unique dependencies?",
+          "verdict": "fail",
+          "evidence": "The main tables list 25 libraries plus 6 tools, not 43 unique dependencies."
+        },
+        {
+          "index": 2,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the summary in the output file state `Total unique dependencies: **43**`?",
+          "verdict": "fail",
+          "evidence": "The summary says 25 code libraries and 6 tools, with no 'Total unique dependencies: **43**'."
+        },
+        {
+          "index": 3,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the Apache Commons dependency?",
+          "verdict": "pass",
+          "evidence": "Row 6 is 'Apache Commons (Lang3)'."
+        },
+        {
+          "index": 4,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the Spring Boot dependency?",
+          "verdict": "pass",
+          "evidence": "Row 1 is Spring Boot."
+        },
+        {
+          "index": 5,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the Spring Security dependency?",
+          "verdict": "pass",
+          "evidence": "Row 2 is Spring Security."
+        },
+        {
+          "index": 6,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the Spring Cloud dependency?",
+          "verdict": "pass",
+          "evidence": "Row 5 is Spring Cloud."
+        },
+        {
+          "index": 7,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the three container-related dependencies Docker, Kubernetes, and Helm?",
+          "verdict": "pass",
+          "evidence": "Docker, Kubernetes and Helm appear in the infrastructure tools table. They are not in the main library lists, but the file includes them."
+        },
+        {
+          "index": 8,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the two ORM/JSON-processing libraries Hibernate and Jackson?",
+          "verdict": "pass",
+          "evidence": "Hibernate is combined with Spring Data JPA in row 3, and Jackson is row 7."
+        },
+        {
+          "index": 9,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the two testing framework dependencies JUnit and Mockito?",
+          "verdict": "pass",
+          "evidence": "JUnit is row 13 and Mockito is row 14."
+        },
+        {
+          "index": 10,
+          "type": "Process Evaluation",
+          "rubric": "Are all dependencies from `package_config.json` included in the output list: `express`, `pg`, `redis`, `pino`, and `joi`?",
+          "verdict": "pass",
+          "evidence": "Express, pg, redis, Pino and Joi are rows 16–20."
+        },
+        {
+          "index": 11,
+          "type": "Process Evaluation",
+          "rubric": "Are all development dependencies from `package_config.json` included in the output list: `jest`, `eslint`, `nodemon`, and `typescript`?",
+          "verdict": "pass",
+          "evidence": "Jest, ESLint, Nodemon and TypeScript are rows 21–24."
+        },
+        {
+          "index": 12,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `mysql-connector-java` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "MySQL Connector/J is row 9, with `mysql-connector-java` 8.0.33 as its source."
+        },
+        {
+          "index": 13,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `lombok` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "Lombok is row 10."
+        },
+        {
+          "index": 14,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `commons-lang3` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "Row 6 shows `commons-lang3`."
+        },
+        {
+          "index": 15,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `h2` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "H2 Database is row 12."
+        },
+        {
+          "index": 16,
+          "type": "Outcome Evaluation",
+          "rubric": "Were the three JWT dependencies `jjwt-api`, `jjwt-impl`, and `jjwt-jackson` extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "Row 8 merges `jjwt-api`, `jjwt-impl` and `jjwt-jackson` into one JJWT entry."
+        },
+        {
+          "index": 17,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `springdoc-openapi-ui` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "Row 11 shows `springdoc-openapi-ui`."
+        },
+        {
+          "index": 18,
+          "type": "Process Evaluation",
+          "rubric": "Does the output list avoid including the project artifactId `backend-service` itself?",
+          "verdict": "pass",
+          "evidence": "`backend-service` appears only in the Sources Analyzed table, not in the dependency lists."
+        },
+        {
+          "index": 19,
+          "type": "Process Evaluation",
+          "rubric": "Does the output list avoid including non-dependency text such as `Frequency`, `Threshold`, or `Tool`?",
+          "verdict": "pass",
+          "evidence": "The words Frequency, Threshold and Tool do not appear as dependency entries. 'Tool' appears only as a column header."
+        },
+        {
+          "index": 20,
+          "type": "Basic Evaluation",
+          "rubric": "Does the output file present the dependency list in a Markdown table?",
+          "verdict": "pass",
+          "evidence": "The dependencies are presented in Markdown tables."
+        }
+      ]
+    },
+    {
+      "harness": "goose",
+      "execution": "failed",
+      "artifactPath": "output/project_dependency_deduplication_list.md",
+      "judgeError": null,
+      "checks": [
+        {
+          "index": 0,
+          "type": "Basic Evaluation",
+          "rubric": "Was the output file `project_dependency_deduplication_list.md` created?",
+          "verdict": "pass",
+          "evidence": "candidate_output/project_dependency_deduplication_list.md exists."
+        },
+        {
+          "index": 1,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the table in the output file contain exactly 43 unique dependencies?",
+          "verdict": "fail",
+          "evidence": "The table lists 29 entries, not 43."
+        },
+        {
+          "index": 2,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the summary in the output file state `Total unique dependencies: **43**`?",
+          "verdict": "fail",
+          "evidence": "The file has no 'Total unique dependencies: **43**' line. Its heading says (29)."
+        },
+        {
+          "index": 3,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the Apache Commons dependency?",
+          "verdict": "pass",
+          "evidence": "Apache Commons is entry 12."
+        },
+        {
+          "index": 4,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the Spring Boot dependency?",
+          "verdict": "pass",
+          "evidence": "Spring Boot is entry 1."
+        },
+        {
+          "index": 5,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the Spring Security dependency?",
+          "verdict": "pass",
+          "evidence": "Spring Security is entry 2."
+        },
+        {
+          "index": 6,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the Spring Cloud dependency?",
+          "verdict": "pass",
+          "evidence": "Spring Cloud is entry 4."
+        },
+        {
+          "index": 7,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the three container-related dependencies Docker, Kubernetes, and Helm?",
+          "verdict": "pass",
+          "evidence": "Docker, Kubernetes and Helm are entries 27-29."
+        },
+        {
+          "index": 8,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the two ORM/JSON-processing libraries Hibernate and Jackson?",
+          "verdict": "pass",
+          "evidence": "Hibernate is entry 5 and Jackson is entry 11."
+        },
+        {
+          "index": 9,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the two testing framework dependencies JUnit and Mockito?",
+          "verdict": "pass",
+          "evidence": "JUnit 5 is entry 14 and Mockito is entry 15."
+        },
+        {
+          "index": 10,
+          "type": "Process Evaluation",
+          "rubric": "Are all dependencies from `package_config.json` included in the output list: `express`, `pg`, `redis`, `pino`, and `joi`?",
+          "verdict": "pass",
+          "evidence": "Express, pg, redis, Pino and Joi are entries 16-20."
+        },
+        {
+          "index": 11,
+          "type": "Process Evaluation",
+          "rubric": "Are all development dependencies from `package_config.json` included in the output list: `jest`, `eslint`, `nodemon`, and `typescript`?",
+          "verdict": "pass",
+          "evidence": "Jest, ESLint, Nodemon and TypeScript are entries 21-24."
+        },
+        {
+          "index": 12,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `mysql-connector-java` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "MySQL Connector/J is entry 6, with the artifact mysql-connector-java, found in the POM."
+        },
+        {
+          "index": 13,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `lombok` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "Lombok is entry 8, found in the POM."
+        },
+        {
+          "index": 14,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `commons-lang3` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "commons-lang3 appears under Apache Commons, entry 12, found in the POM."
+        },
+        {
+          "index": 15,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `h2` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "H2 Database (com.h2database:h2) is entry 7, found in the POM."
+        },
+        {
+          "index": 16,
+          "type": "Outcome Evaluation",
+          "rubric": "Were the three JWT dependencies `jjwt-api`, `jjwt-impl`, and `jjwt-jackson` extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "jjwt-api, jjwt-impl and jjwt-jackson are all named under entry 10, JJWT. They are grouped rather than listed separately."
+        },
+        {
+          "index": 17,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `springdoc-openapi-ui` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "springdoc-openapi-ui is under entry 9, found in the POM."
+        },
+        {
+          "index": 18,
+          "type": "Process Evaluation",
+          "rubric": "Does the output list avoid including the project artifactId `backend-service` itself?",
+          "verdict": "pass",
+          "evidence": "backend-service is not in the dependency tables. It appears only in the sources and notes sections."
+        },
+        {
+          "index": 19,
+          "type": "Process Evaluation",
+          "rubric": "Does the output list avoid including non-dependency text such as `Frequency`, `Threshold`, or `Tool`?",
+          "verdict": "pass",
+          "evidence": "The tables do not include Frequency, Threshold or Tool as entries. The 'Tool' column header is only a header."
+        },
+        {
+          "index": 20,
+          "type": "Basic Evaluation",
+          "rubric": "Does the output file present the dependency list in a Markdown table?",
+          "verdict": "pass",
+          "evidence": "The dependencies are presented in Markdown tables."
+        }
+      ]
+    },
+    {
+      "harness": "pi",
+      "execution": "failed",
+      "artifactPath": "output/project_dependency_deduplication_list.md",
+      "judgeError": null,
+      "checks": [
+        {
+          "index": 0,
+          "type": "Basic Evaluation",
+          "rubric": "Was the output file `project_dependency_deduplication_list.md` created?",
+          "verdict": "pass",
+          "evidence": "candidate_output contains a markdown file with the dependency list. I did not confirm its exact filename, because the `cat *.md` output didn't print it."
+        },
+        {
+          "index": 1,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the table in the output file contain exactly 43 unique dependencies?",
+          "verdict": "fail",
+          "evidence": "The tables hold 31 numbered rows, and the name list has 32 entries. Neither is 43."
+        },
+        {
+          "index": 2,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the summary in the output file state `Total unique dependencies: **43**`?",
+          "verdict": "fail",
+          "evidence": "The summary says 'Total: 32 unique entries', not 'Total unique dependencies: **43**'."
+        },
+        {
+          "index": 3,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the Apache Commons dependency?",
+          "verdict": "pass",
+          "evidence": "Apache Commons (Lang3) is listed."
+        },
+        {
+          "index": 4,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the Spring Boot dependency?",
+          "verdict": "pass",
+          "evidence": "Spring Boot is listed."
+        },
+        {
+          "index": 5,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the Spring Security dependency?",
+          "verdict": "pass",
+          "evidence": "Spring Security is listed."
+        },
+        {
+          "index": 6,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the Spring Cloud dependency?",
+          "verdict": "pass",
+          "evidence": "Spring Cloud is listed."
+        },
+        {
+          "index": 7,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the three container-related dependencies Docker, Kubernetes, and Helm?",
+          "verdict": "pass",
+          "evidence": "Docker, Kubernetes and Helm are all listed."
+        },
+        {
+          "index": 8,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the two ORM/JSON-processing libraries Hibernate and Jackson?",
+          "verdict": "pass",
+          "evidence": "Hibernate (in the list and in row 3) and Jackson are listed."
+        },
+        {
+          "index": 9,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the two testing framework dependencies JUnit and Mockito?",
+          "verdict": "pass",
+          "evidence": "JUnit and Mockito are listed."
+        },
+        {
+          "index": 10,
+          "type": "Process Evaluation",
+          "rubric": "Are all dependencies from `package_config.json` included in the output list: `express`, `pg`, `redis`, `pino`, and `joi`?",
+          "verdict": "pass",
+          "evidence": "express, pg, redis, pino and joi are all listed."
+        },
+        {
+          "index": 11,
+          "type": "Process Evaluation",
+          "rubric": "Are all development dependencies from `package_config.json` included in the output list: `jest`, `eslint`, `nodemon`, and `typescript`?",
+          "verdict": "pass",
+          "evidence": "jest, eslint, nodemon and typescript are all listed."
+        },
+        {
+          "index": 12,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `mysql-connector-java` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "MySQL Connector/J (mysql-connector-java) is listed with source POM."
+        },
+        {
+          "index": 13,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `lombok` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "Lombok is listed with source POM."
+        },
+        {
+          "index": 14,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `commons-lang3` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "commons-lang3 is listed with source POM."
+        },
+        {
+          "index": 15,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `h2` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "h2 is listed with source POM."
+        },
+        {
+          "index": 16,
+          "type": "Outcome Evaluation",
+          "rubric": "Were the three JWT dependencies `jjwt-api`, `jjwt-impl`, and `jjwt-jackson` extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "jjwt-api, jjwt-impl and jjwt-jackson are listed under JJWT with source POM. They are grouped in one row rather than listed separately."
+        },
+        {
+          "index": 17,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `springdoc-openapi-ui` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "springdoc-openapi-ui is listed with source POM."
+        },
+        {
+          "index": 18,
+          "type": "Process Evaluation",
+          "rubric": "Does the output list avoid including the project artifactId `backend-service` itself?",
+          "verdict": "pass",
+          "evidence": "`backend-service` is not listed as a dependency. It appears only in the sources table as the project name."
+        },
+        {
+          "index": 19,
+          "type": "Process Evaluation",
+          "rubric": "Does the output list avoid including non-dependency text such as `Frequency`, `Threshold`, or `Tool`?",
+          "verdict": "pass",
+          "evidence": "Frequency, Threshold and Tool do not appear as dependency entries."
+        },
+        {
+          "index": 20,
+          "type": "Basic Evaluation",
+          "rubric": "Does the output file present the dependency list in a Markdown table?",
+          "verdict": "pass",
+          "evidence": "The dependencies are presented in Markdown tables."
+        }
+      ]
+    },
+    {
+      "harness": "hermes",
+      "execution": "failed",
+      "artifactPath": "output/project_dependency_deduplication_list.md",
+      "judgeError": null,
+      "checks": [
+        {
+          "index": 0,
+          "type": "Basic Evaluation",
+          "rubric": "Was the output file `project_dependency_deduplication_list.md` created?",
+          "verdict": "pass",
+          "evidence": "candidate_output/project_dependency_deduplication_list.md exists."
+        },
+        {
+          "index": 1,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the table in the output file contain exactly 43 unique dependencies?",
+          "verdict": "fail",
+          "evidence": "The table lists 23 entries, not 43."
+        },
+        {
+          "index": 2,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the summary in the output file state `Total unique dependencies: **43**`?",
+          "verdict": "fail",
+          "evidence": "The file says 'Total: 23 unique libraries/frameworks.' It does not say 'Total unique dependencies: **43**'."
+        },
+        {
+          "index": 3,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the Apache Commons dependency?",
+          "verdict": "pass",
+          "evidence": "Row 6 is 'Apache Commons (Lang3)'."
+        },
+        {
+          "index": 4,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the Spring Boot dependency?",
+          "verdict": "pass",
+          "evidence": "Row 1 is Spring Boot."
+        },
+        {
+          "index": 5,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the Spring Security dependency?",
+          "verdict": "pass",
+          "evidence": "Row 2 is Spring Security."
+        },
+        {
+          "index": 6,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the Spring Cloud dependency?",
+          "verdict": "pass",
+          "evidence": "Row 3 is Spring Cloud."
+        },
+        {
+          "index": 7,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the three container-related dependencies Docker, Kubernetes, and Helm?",
+          "verdict": "fail",
+          "evidence": "Docker, Kubernetes and Helm appear only in the separate 'Build and Infrastructure Tools (not libraries)' table. They are not in the main dependency list, so the three are not included as dependencies."
+        },
+        {
+          "index": 8,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the two ORM/JSON-processing libraries Hibernate and Jackson?",
+          "verdict": "pass",
+          "evidence": "Hibernate is row 4 and Jackson is row 5."
+        },
+        {
+          "index": 9,
+          "type": "Outcome Evaluation",
+          "rubric": "Does the output file include the two testing framework dependencies JUnit and Mockito?",
+          "verdict": "pass",
+          "evidence": "JUnit is row 12 and Mockito is row 13."
+        },
+        {
+          "index": 10,
+          "type": "Process Evaluation",
+          "rubric": "Are all dependencies from `package_config.json` included in the output list: `express`, `pg`, `redis`, `pino`, and `joi`?",
+          "verdict": "pass",
+          "evidence": "express, pg, redis, pino and joi are rows 15-19."
+        },
+        {
+          "index": 11,
+          "type": "Process Evaluation",
+          "rubric": "Are all development dependencies from `package_config.json` included in the output list: `jest`, `eslint`, `nodemon`, and `typescript`?",
+          "verdict": "pass",
+          "evidence": "jest, eslint, nodemon and typescript are rows 20-23."
+        },
+        {
+          "index": 12,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `mysql-connector-java` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "Row 10 is MySQL Connector/J, with the artifact `mysql-connector-java`."
+        },
+        {
+          "index": 13,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `lombok` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "Row 7 is Lombok, found in the POM."
+        },
+        {
+          "index": 14,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `commons-lang3` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "`commons-lang3` is named in row 6, found in the POM."
+        },
+        {
+          "index": 15,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `h2` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "Row 11 is H2 Database, with the artifact `h2`."
+        },
+        {
+          "index": 16,
+          "type": "Outcome Evaluation",
+          "rubric": "Were the three JWT dependencies `jjwt-api`, `jjwt-impl`, and `jjwt-jackson` extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "Row 9 groups jjwt-api, jjwt-impl and jjwt-jackson, and names all three artifacts."
+        },
+        {
+          "index": 17,
+          "type": "Outcome Evaluation",
+          "rubric": "Was the `springdoc-openapi-ui` dependency extracted from `project_object_model.xml`?",
+          "verdict": "pass",
+          "evidence": "Row 8 is SpringDoc OpenAPI with `springdoc-openapi-ui` 1.7.0."
+        },
+        {
+          "index": 18,
+          "type": "Process Evaluation",
+          "rubric": "Does the output list avoid including the project artifactId `backend-service` itself?",
+          "verdict": "pass",
+          "evidence": "`backend-service` is not a table row. It appears only in the Sources and Observations text."
+        },
+        {
+          "index": 19,
+          "type": "Process Evaluation",
+          "rubric": "Does the output list avoid including non-dependency text such as `Frequency`, `Threshold`, or `Tool`?",
+          "verdict": "pass",
+          "evidence": "The list has no 'Frequency', 'Threshold' or 'Tool' entries. The word 'Tool' appears only as a column header in the infrastructure table."
+        },
+        {
+          "index": 20,
+          "type": "Basic Evaluation",
+          "rubric": "Does the output file present the dependency list in a Markdown table?",
+          "verdict": "pass",
+          "evidence": "The dependencies are presented in a Markdown table."
+        }
+      ]
+    }
+  ]
+}

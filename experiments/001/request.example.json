@@ -1,0 +1,3 @@
+{
+  "harnesses": ["smoke-fail", "smoke-pass"]
+}

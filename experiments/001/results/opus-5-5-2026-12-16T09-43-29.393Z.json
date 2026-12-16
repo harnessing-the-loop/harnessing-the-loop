@@ -1,0 +1,50 @@
+{
+  "model": "claude-opus-5-5",
+  "harnesses": [
+    "codex"
+  ],
+  "exitCode": 0,
+  "requests": [
+    {
+      "harness": "codex",
+      "path": "/v1/responses",
+      "status": 200
+    },
+    {
+      "harness": "codex",
+      "path": "/v1/responses",
+      "status": 200
+    },
+    {
+      "harness": "codex",
+      "path": "/v1/responses",
+      "status": 200
+    },
+    {
+      "harness": "codex",
+      "path": "/v1/responses",
+      "status": 200
+    }
+  ],
+  "events": [
+    {
+      "mode": "proxy",
+      "event": "attempt_started",
+      "harness": "codex"
+    },
+    {
+      "mode": "proxy",
+      "event": "attempt_finished",
+      "harness": "codex",
+      "status": "completed",
+      "elapsedMs": 20859,
+      "artifact": "# Design Brief: Library Hold Flow — Pickup Branch Selection\n\n## Summary\n\nThree interviews point to friction around *when* readers learn about and choose a pickup branch while placing a hold. The design team has **not** agreed on when (or whether) branch selection should be required (decision-01), so this brief frames findings and a test rather than a recommendation.\n\n## Findings\n\n1. **Branch availability surfaces too late.** One reader only discovered at the final screen that their usual branch wasn't available, after already committing to a book (interview-01).\n2. **Readers want to preview pickup options early, even before signing in.** Pickup options matter to the decision to start a hold at all (interview-02).\n3. **Choosing a branch later is acceptable if it stays editable.** At least one reader is comfortable deferring the choice, as long as it can be changed afterward (interview-03).\n\nTaken together: readers need *visibility* of branch availability early (interview-01, interview-02), but not necessarily a *commitment* to a branch early (interview-03). The evidence is three interviews, so treat these as directional signals rather than validated patterns.\n\n## Open Decisions\n\n- **decision-01 — When, if at all, must readers select a pickup branch while placing a hold?** Still open per the decision log. The findings inform this but do not settle it. Options to weigh include:\n  - Require selection up front (before or right after choosing a title).\n  - Show availability up front but defer required selection to the end.\n  - Default to a usual branch and allow editing later, with no forced selection step.\n- **Related, not yet logged:** whether pickup options should be visible to signed-out users (raised by interview-02). The team should decide whether to track this as its own decision.\n\n## Proposed Next Test\n\n**Prototype comparison of branch-selection timing (moderated, ~5–8 participants per variant).**\n\n- **Variant A:** Branch availability shown on the title page (signed out or in); selection required before confirming.\n- **Variant B:** Branch availability shown on the title page; selection deferred, defaulted to the reader's usual branch, editable after the hold is placed.\n\n**Task:** Place a hold on a title whose usual branch is unavailable.\n\n**What it would help the team learn:**\n- Whether early visibility alone prevents the late surprise in interview-01, or whether early selection is also needed.\n- Whether signed-out readers use early pickup information to decide whether to proceed (interview-02).\n- Whether readers trust a deferred, editable choice enough to be comfortable with it (interview-03), or whether they miss or mistrust the default.\n- Together, this gives direct evidence for resolving decision-01.\n\n**Signals to capture:** task completion, moments of surprise or backtracking, confidence in the selected pickup location, and whether participants notice or change the default branch.\n"
+    },
+    {
+      "mode": "proxy",
+      "event": "comparison_finished",
+      "completed": 1,
+      "failed": 0
+    }
+  ]
+}

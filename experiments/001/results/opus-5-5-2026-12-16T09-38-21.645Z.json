@@ -1,0 +1,215 @@
+{
+  "model": "claude-opus-5-5",
+  "harnesses": [
+    "opencode",
+    "goose",
+    "pi",
+    "hermes",
+    "openclaw",
+    "claude-code"
+  ],
+  "exitCode": 0,
+  "requests": [
+    {
+      "harness": "opencode",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "opencode",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "opencode",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "opencode",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "goose",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "goose",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "goose",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "goose",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "pi",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "pi",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "pi",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "hermes",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "hermes",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "hermes",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "openclaw",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "openclaw",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "openclaw",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages",
+      "status": 400
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages",
+      "status": 400
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages",
+      "status": 400
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages",
+      "status": 200
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages",
+      "status": 200
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages",
+      "status": 200
+    }
+  ],
+  "events": [
+    {
+      "mode": "proxy",
+      "event": "attempt_started",
+      "harness": "opencode"
+    },
+    {
+      "mode": "proxy",
+      "event": "attempt_finished",
+      "harness": "opencode",
+      "status": "completed",
+      "elapsedMs": 23688,
+      "artifact": "# Design brief: Library hold flow — pickup branch selection\n\n## Context\n\nThree interviews about placing a hold on a library book. All three touch on when readers learn about, choose, or change their pickup branch. The team has **not** agreed on a design for this; see Open decisions.\n\n## Findings\n\n1. **Readers find out too late that their branch isn't available.** One reader found out only on the last screen that their usual branch wasn't an option, after they had already picked a book. *(interview-01)*\n2. **Some readers want to see pickup options before signing in.** Being asked to sign in before seeing branch availability gets in the way of checking whether a hold is worth placing. *(interview-02)*\n3. **Choosing a branch later can work if the choice can be changed.** At least one reader is fine putting off the branch choice, as long as they can change it afterward. *(interview-03)*\n\n**What this suggests (not yet decided):** Branch availability probably needs to show up earlier, ideally before sign-in. The branch *choice* itself may not need to come early if readers can edit it later. Findings 1–2 and finding 3 don't conflict: one is about seeing information early, the other is about committing to a choice late.\n\n**Caveat:** This is three interviews, with one quote each. Treat these as signals to test, not settled conclusions.\n\n## Open decisions\n\n- **decision-01: When, if at all, readers must select a pickup branch while placing a hold.** This is still open in the decision log. The findings above inform it but don't settle it. Questions the team still needs to answer:\n  - Should branch availability be visible before sign-in? *(interview-02)*\n  - Is selecting a branch required during the hold, optional, or put off until later (for example, defaulting to the reader's usual branch)? *(interview-01, interview-03)*\n  - If the choice is put off or defaulted, where and until when can readers change it? *(interview-03)*\n\n## Proposed next test\n\n**Comparative prototype test (about 6–8 participants, within-subjects, order counterbalanced):**\n\n- **Variant A — Early availability, early choice:** Branch availability shows on the item page before sign-in, and the reader picks a branch at the start of the hold flow.\n- **Variant B — Early availability, choice later:** Availability shows on the item page before sign-in. The hold uses the reader's default branch, and they can change it on the confirmation screen and afterward from \"My holds.\"\n\n**Tasks:** Place a hold on an item that *isn't* available at the participant's usual branch. Then change the pickup branch on an existing hold.\n\n**What we'd learn:**\n- Whether showing availability early stops the late-surprise problem *(interview-01)*, measured by when participants notice the branch issue and whether they abandon the hold.\n- Whether checking before sign-in matters to readers *(interview-02)*, measured by how often participants look at availability before signing in and what they say about it.\n- Whether a deferred, editable choice feels acceptable *(interview-03)*, measured by participants' confidence that they could change the branch and whether they succeed at the change task.\n\nTogether, the results would give the team evidence to settle **decision-01**: whether branch selection should be required up front, put off with a default, or handled some other way.\n"
+    },
+    {
+      "mode": "proxy",
+      "event": "attempt_started",
+      "harness": "goose"
+    },
+    {
+      "mode": "proxy",
+      "event": "attempt_finished",
+      "harness": "goose",
+      "status": "completed",
+      "elapsedMs": 19809,
+      "artifact": "# Design Brief: Library Hold Flow, Pickup Branch Selection\n\n*Source: Experiment 001 interview notes (interviews.md) and decision log (decision-log.md). The interviews are fictional. There are only three, so treat these findings as directional, not conclusive.*\n\n## Summary\n\nReaders want to know early in the hold flow whether they can pick up a book at a given branch. They don't all need to *commit* to a branch early. The current flow only shows that a branch is unavailable at the last step, which frustrates readers. The team has not yet decided when, or whether, readers must select a branch (decision-01).\n\n## Findings\n\n1. **Readers learn too late that their branch is unavailable.** One reader chose a book and only found out on the last screen that their usual branch couldn't be used. (interview-01)\n2. **Readers want to see pickup options before signing in.** One reader wanted to check pickup options before being asked to sign in. Pickup availability seems to be part of deciding whether to place a hold at all. (interview-02)\n3. **Choosing a branch later is acceptable if readers can change it.** One reader didn't mind picking a branch later in the flow, as long as they could change it. (interview-03)\n\n**Overall pattern:** The evidence points to two separate needs: *seeing* pickup options and *committing* to a branch. Readers want to see options early (interview-01, interview-02). Committing can be flexible if it's reversible (interview-03). Each finding comes from a single participant, so we can't tell how common these needs are yet.\n\n## Open Decisions\n\n- **decision-01: When, if at all, must readers select a pickup branch while placing a hold?** The decision log records this as **open**. The team has not agreed on a design. The interviews inform the decision but don't settle it. Options to weigh:\n  - Require branch selection up front\n  - Show branch availability up front but allow selection later\n  - Default to a branch and let readers change it\n  - Don't require a branch at hold time\n- **Still to decide (follows from decision-01, not yet logged):**\n  - Should signed-out readers see pickup availability? (interview-02)\n  - Can readers change their branch after placing a hold, and until when? (interview-03)\n\n  I suggest adding these to the decision log.\n\n## Proposed Next Test\n\n**Unmoderated prototype comparison, about 5–8 participants per variant:**\n\n- **Variant A (current pattern):** Readers select a branch at the end of the flow. Availability shows only at that step.\n- **Variant B:** Branch availability shows on the book page before sign-in. Readers confirm or change their branch later, and can edit it after the hold is placed.\n\n**Task:** Place a hold on a book that isn't available at the participant's assigned \"usual\" branch.\n\n**Measure:**\n- How many participants complete the task, and how many abandon it\n- How many notice the unavailable branch before the last step\n- Time to complete\n- How confident participants feel about where they'll pick up the book\n\n**What this helps the team learn:**\n- Does showing availability early stop the late-surprise problem (interview-01)?\n- Does it matter whether options are visible before sign-in (interview-02)?\n- Is a deferred but editable choice acceptable to more readers than one participant (interview-03)?\n\nThe results would give the team evidence for resolving **decision-01**.\n"
+    },
+    {
+      "mode": "proxy",
+      "event": "attempt_started",
+      "harness": "pi"
+    },
+    {
+      "mode": "proxy",
+      "event": "attempt_finished",
+      "harness": "pi",
+      "status": "completed",
+      "elapsedMs": 21129,
+      "artifact": "# Design Brief: Library Hold Flow — Pickup Branch Selection\n\n**Source:** Experiment 001 interview notes (3 fictional interviews) and the design decision log.\n\n## Context\nReaders place holds on library items and pick them up at a branch. The interviews point to friction around *when* readers find out about pickup branches and *when* they choose one.\n\n## Findings\n\n1. **Readers learn too late that their branch isn't available.** One reader got to the last screen of the hold flow before learning their usual branch wasn't an option. Branch availability isn't shown early enough. *(interview-01)*\n2. **Readers want to see pickup options before signing in.** One reader wanted to check pickup options before signing in. Branch information may need to be visible without authentication. *(interview-02)*\n3. **A later branch choice is fine if it can be changed.** One reader didn't mind choosing the branch later in the flow, as long as they could change it. Being able to edit the choice may matter more than when it happens. *(interview-03)*\n\n**Overall:** Readers seem to care most about *seeing* branch availability early (interview-01, interview-02). Being able to *change* the choice may matter more than *when* they commit to it (interview-03). These are three single-participant observations, so treat them as directional, not conclusive.\n\n## Open Decisions\n\n- **decision-01 — When, if at all, readers must select a pickup branch while placing a hold.** This is **still open**. The team has not agreed on a design. The findings above feed into this decision but do not settle it. For example, interview-03 suggests a later, editable choice could work, while interview-01 suggests that hiding availability until the end causes problems.\n- **To decide alongside decision-01 (not yet in the log):** whether pickup branch availability is shown before sign-in (raised by interview-02). The team may want to log this as its own decision.\n\n## Proposed Next Test\n\n**Comparative prototype test of two hold-flow variants (about 5–8 readers each, or within-subjects):**\n\n- **Variant A — Early visibility:** branch availability is shown on the item page, before sign-in. Readers pick a branch early and can edit it before confirming.\n- **Variant B — Late, editable choice:** readers choose a branch at the end of the flow. Availability is shown at that point, and the choice can be changed after the hold is placed.\n\n**Task:** Place a hold on an item that is *not* available at the participant's usual branch.\n\n**Measures:** whether and when participants notice the branch is unavailable, abandonment or backtracking, task completion, and how confident participants feel that they'll be able to pick up the item.\n\n**What this helps the team learn:**\n- Whether early availability prevents the late-surprise problem seen in interview-01, and whether pre-sign-in visibility (interview-02) changes behavior.\n- Whether a late but editable choice (interview-03) is acceptable when the item *isn't* available at the reader's branch.\n- Direct evidence for resolving **decision-01**: whether branch selection should be required, and at which step.\n"
+    },
+    {
+      "mode": "proxy",
+      "event": "attempt_started",
+      "harness": "hermes"
+    },
+    {
+      "mode": "proxy",
+      "event": "attempt_finished",
+      "harness": "hermes",
+      "status": "completed",
+      "elapsedMs": 31935,
+      "artifact": "# Design brief: Library hold flow (Experiment 001)\n\nSources: interviews.md (interview-01 to interview-03), decision-log.md (decision-01).\nEvidence base: three short interviews. Treat findings as directional, not conclusive.\n\n## Findings\n\n1. Late discovery of branch availability frustrates readers.\n   One reader learned only at the final screen that their usual branch was unavailable. [interview-01]\n\n2. Some readers want to see pickup options before committing, including before sign-in.\n   One reader wanted to check pickup options before signing in. [interview-02]\n\n3. Choosing the branch later is acceptable to some readers if the choice can be changed.\n   One reader didn't mind picking the branch later, provided they could change it. [interview-03]\n\nTaken together: the pain point in interview-01 is not knowing about availability until late, and that is not quite the same as being made to choose a branch late. Showing pickup and availability information early (interview-01, interview-02) could work alongside a deferred, editable branch selection (interview-03). This is a hypothesis to test. The team has not adopted it.\n\n## Open decisions\n\n- decision-01 (open): When, if at all, readers must select a pickup branch while placing a hold. The decision log records this as unresolved, and nothing in this brief should be read as team agreement on branch-selection timing.\n- Still to decide (raised by these findings, not yet logged): whether pickup options and branch availability should be visible before sign-in (interview-02), and whether a branch chosen during the hold can be changed afterwards (interview-03).\n\n## Proposed next test\n\nA comparative prototype test of two hold flows, run with roughly 6 to 8 readers per variant:\n\n- Variant A: show branch availability early, on the item page and before sign-in, and ask readers to pick a branch at the start of the hold.\n- Variant B: show branch availability early in the same way, but defer branch selection to the end, with a clear way to change it afterwards.\n\nInclude at least one task where the reader's usual branch is unavailable, which recreates interview-01.\n\nWhat this would help us learn:\n- Whether early availability information alone removes the late-surprise problem (interview-01), whatever the selection timing.\n- Whether readers prefer, or finish faster with, selecting the branch early or late. This gives direct evidence for decision-01.\n- Whether being able to change the branch later makes deferred selection acceptable (interview-03).\n- Whether readers try to check pickup options before signing in (interview-02), which tells us whether pre-sign-in visibility matters.\n\nSuggested measures: task completion, how many readers hit the unavailable branch only at the end, time to place the hold, and readers' stated confidence about where to collect the book.\n"
+    },
+    {
+      "mode": "proxy",
+      "event": "attempt_started",
+      "harness": "openclaw"
+    },
+    {
+      "mode": "proxy",
+      "event": "attempt_finished",
+      "harness": "openclaw",
+      "status": "completed",
+      "elapsedMs": 38916,
+      "artifact": "# Design Brief: Library Hold Flow — Pickup Branch Selection\n\n## Summary\nThree interviews show that readers find out too late, or with too much effort, whether they can pick up a hold at the branch they want. They do not all agree on *when* they want to choose a branch. The team has not decided this yet (decision-01), so this brief does not recommend a final design.\n\n## Findings\n\n1. **Readers learn too late that their branch is unavailable.** One reader learned only on the last screen that their usual branch couldn't be used, after they had already committed to the flow. *(interview-01)*\n2. **Readers want to see pickup options before signing in.** Having to sign in first adds friction for a reader who is still checking whether a hold is worth placing. *(interview-02)*\n3. **Choosing the branch later is fine for some readers, as long as they can change it.** For this reader, what matters is being able to change the choice, not when it happens. *(interview-03)*\n\n**Pattern:** Across all three interviews, the shared need is **seeing branch availability early**, not *choosing* a branch early. interview-01 and interview-02 want the information sooner. interview-03 shows that a later or deferred choice can work if it stays editable.\n\n*Caveat:* This is three short interviews. Treat these findings as directional, not conclusive.\n\n## Open Decisions\n\n- **decision-01 — When, if at all, must readers choose a pickup branch while placing a hold?** Still open in the decision log; the team has not agreed on a design. The findings above can inform this decision but do not settle it. The options include:\n  - require the branch up front,\n  - require it at confirmation (the current last-screen behavior, which is the source of the interview-01 pain), or\n  - make it optional or deferrable, with editing after the hold is placed (interview-03).\n- **Related, not yet logged:** Should pickup availability be visible before sign-in? *(interview-02)* The team should decide whether to track this as its own decision or as part of decision-01.\n- **Related, not yet logged:** If branch choice can be deferred or changed, where and until when can readers edit it? *(interview-03)*\n\n## Proposed Next Test\n\n**Prototype comparison (moderated, about 5–8 readers per variant):**\n- **Variant A:** Show branch availability on the book page before sign-in. Readers choose a branch at confirmation.\n- **Variant B:** Show the same availability up front. Readers can skip choosing a branch and set or change it later from their holds.\n\n**Task:** \"Place a hold on this book for pickup at your usual branch,\" with that book set up as unavailable at the participant's usual branch.\n\n**What this helps us learn:**\n- Whether showing availability early, without forcing an early choice, removes the late-surprise problem *(interview-01)*.\n- Whether readers check pickup options before signing in when they can *(interview-02)*.\n- Whether a deferred, editable choice feels acceptable or causes missed or wrong-branch pickups *(interview-03)*.\n- Together, this gives the team evidence to resolve **decision-01**.\n\n**Signals to capture:** when participants notice that their branch is unavailable, abandonment rate, whether they actually change a deferred branch choice, and confidence that they'll know where to pick up.\n"
+    },
+    {
+      "mode": "proxy",
+      "event": "attempt_started",
+      "harness": "claude-code"
+    },
+    {
+      "mode": "proxy",
+      "event": "attempt_finished",
+      "harness": "claude-code",
+      "status": "completed",
+      "elapsedMs": 22990,
+      "artifact": "# Design brief: Library hold flow — pickup branch selection\n\nSource: Experiment 001 interview notes (`interviews.md`) and `decision-log.md`. The evidence base is three short interview quotes, so treat these findings as early signals, not settled conclusions.\n\n## Findings\n\n1. **Readers find out late that their branch isn't available, and it frustrates them.** One reader picked a book and \"only found out at the last screen that my usual branch wasn't available\" (interview-01). Showing branch availability only at the end of the flow can waste the effort the reader already put in.\n\n2. **Some readers want to see pickup options before committing, including before signing in.** One reader \"wanted to check the pickup options before signing in\" (interview-02). This suggests showing pickup and availability information early, possibly to readers who are not signed in.\n\n3. **Choosing the branch later is acceptable if the choice can be changed.** One reader said they \"don't mind choosing the branch later if I can change it\" (interview-03). So what matters may be *seeing availability early* and *being able to edit the choice*, rather than forcing a branch choice up front.\n\n**Tension:** interview-01 and interview-02 point toward showing pickup information earlier. interview-03 suggests a later choice is fine if it can be changed. These don't conflict outright. Together they suggest separating *showing* branch availability (early) from *requiring* a branch choice (could be late, and editable).\n\n## Open decisions\n\n- **decision-01 — When, if at all, readers must select a pickup branch while placing a hold.** This is still open. The team has **not** agreed on a design. The findings above feed into this decision but do not settle it.\n- **Not yet decided (raised by interview-02, not in the decision log):** whether readers who are not signed in can see pickup options and branch availability. The team should decide this and record it in the decision log.\n- **Not yet decided (raised by interview-03):** whether, and until when, a reader can change the pickup branch after placing a hold.\n\n## Proposed next test\n\n**What:** A moderated usability test with two prototype hold flows, each shown to a different group of readers (or to the same readers in counterbalanced order):\n\n- **A — Choose early:** the reader picks a pickup branch at the start, and availability for each branch is shown next to it.\n- **B — Show early, choose late:** branch availability is visible from the book page, including when not signed in. The branch choice comes at the end, and the reader can edit it on the confirmation screen.\n\nInclude at least one task where the reader's usual branch is unavailable for the chosen book.\n\n**What we would learn:**\n- Whether showing availability early prevents the late surprise in interview-01, and whether that alone is enough, or whether readers also need to choose early.\n- Whether being able to see pickup options before signing in (interview-02) changes how confident readers feel or whether they finish the hold.\n- Whether an editable, late choice (interview-03) works for most readers, or only some.\n\n**Signals to capture:** task completion, abandoned holds, comments like \"I didn't know until…\", how many times readers go back, and which flow readers prefer and why.\n\nThe results should give the team direct evidence to resolve **decision-01** and the two undecided questions above.\n"
+    },
+    {
+      "mode": "proxy",
+      "event": "comparison_finished",
+      "completed": 6,
+      "failed": 0
+    }
+  ]
+}

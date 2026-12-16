@@ -1,0 +1,164 @@
+{
+  "model": "claude-opus-5-5",
+  "harnesses": [
+    "openclaw",
+    "claude-code",
+    "codex"
+  ],
+  "exitCode": 1,
+  "requests": [
+    {
+      "harness": "openclaw",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "openclaw",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "openclaw",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "openclaw",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "openclaw",
+      "path": "/v1/chat/completions",
+      "status": 200
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages",
+      "status": 400
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages",
+      "status": 400
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages",
+      "status": 400
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages",
+      "status": 200
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages",
+      "status": 200
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages",
+      "status": 200
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages",
+      "status": 200
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages/count_tokens",
+      "status": 200
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages",
+      "status": 200
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages",
+      "status": 200
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages",
+      "status": 200
+    },
+    {
+      "harness": "claude-code",
+      "path": "/v1/messages",
+      "status": 200
+    },
+    {
+      "harness": "codex",
+      "path": "/v1/responses",
+      "status": 200
+    },
+    {
+      "harness": "codex",
+      "path": "/v1/responses",
+      "status": 200
+    },
+    {
+      "harness": "codex",
+      "path": "/v1/responses",
+      "status": 200
+    },
+    {
+      "harness": "codex",
+      "path": "/v1/responses",
+      "status": 400
+    }
+  ],
+  "events": [
+    {
+      "mode": "proxy",
+      "event": "attempt_started",
+      "harness": "openclaw"
+    },
+    {
+      "mode": "proxy",
+      "event": "attempt_finished",
+      "harness": "openclaw",
+      "status": "completed",
+      "elapsedMs": 83951,
+      "artifact": "# Project Dependency Deduplication List\n\n## Sources analyzed\n\n| File | Type | Notes |\n|---|---|---|\n| `project_object_model.xml` | Maven POM (`com.example:backend-service:1.0.0-SNAPSHOT`) | Java 11, Spring Boot parent 2.7.14 |\n| `package_config.json` | npm `package.json` (`message-broker@1.6.9`) | Node.js service |\n| `dependency_item_1.md` … `dependency_item_35.md` | Dependency reports (35 files) | Same content in all 35 files except the module number. Counted once. |\n\n> **Note:** The POM and the `package.json` describe two different services: a Java/Spring backend and a Node.js message broker. Both are listed here and kept in separate sections.\n\n---\n\n## Deduplicated list of main libraries and frameworks (26)\n\n### Java / JVM (backend service)\n\n| # | Library / Framework | Covers (artifacts / mentions) | Version(s) found | Source(s) |\n|---|---|---|---|---|\n| 1 | **Spring Boot** | `spring-boot-starter-parent`, `-web`, `-data-jpa`, `-validation`, `-data-redis`, `-cache`, `-test`, `spring-boot-maven-plugin` | 2.7.14 (POM) / 2.6.3 (reports) ⚠️ | POM, reports |\n| 2 | **Spring Security** | `spring-boot-starter-security`, `spring-security-test` | managed by Boot | POM, reports |\n| 3 | **Spring Data JPA / Hibernate** | `spring-boot-starter-data-jpa` (uses Hibernate), \"Hibernate\" | 5.4.0 (reports) | POM, reports |\n| 4 | **Spring Cloud** | \"Spring Cloud\" (Spring Cloud Config suggested) | 2021.0.1 | reports |\n| 5 | **Jackson** | `jjwt-jackson`, \"Jackson\" | 2.13.0 (reports) | POM, reports |\n| 6 | **JJWT (Java JWT)** | `jjwt-api`, `jjwt-impl`, `jjwt-jackson` | 0.11.5 | POM |\n| 7 | **SpringDoc OpenAPI (Swagger UI)** | `springdoc-openapi-ui` | 1.7.0 | POM |\n| 8 | **Lombok** | `lombok` | 1.18.28 | POM |\n| 9 | **Apache Commons (Lang3)** | `commons-lang3`, \"Apache Commons\" | managed by Boot / 3.11 (reports) | POM, reports |\n| 10 | **MySQL Connector/J** | `mysql-connector-java` | 8.0.33 | POM |\n| 11 | **H2 Database** (test) | `h2` | managed by Boot | POM |\n| 12 | **JUnit 5** (test) | via `spring-boot-starter-test`, \"JUnit\" | 5.8.0 (reports) | POM, reports |\n| 13 | **Mockito** (test) | via `spring-boot-starter-test`, \"Mockito\" | 4.0.0 (reports) | POM, reports |\n| 14 | **SLF4J** (logging) | \"replaced with SLF4J\" | — | reports |\n\n### Node.js (message-broker service)\n\n| # | Library / Framework | Version | Scope |\n|---|---|---|---|\n| 15 | **Express** | ^4.18.0 | runtime |\n| 16 | **pg** (node-postgres) | ^8.8.0 | runtime |\n| 17 | **Pino** (logging) | ^8.0.0 | runtime |\n| 18 | **Joi** (validation) | ^17.9.0 | runtime |\n| 19 | **Jest** | ^29.0.0 | dev / test |\n| 20 | **ESLint** | ^8.0.0 | dev |\n| 21 | **Nodemon** | ^2.0.0 | dev |\n| 22 | **TypeScript** | ^5.0.0 | dev / build |\n\n> `knex` is called in the `migrate` and `seed` scripts but is **not declared** in `dependencies` or `devDependencies`. It may be missing from `package.json`.\n\n### Shared across both stacks\n\n| # | Technology | Java side | Node side |\n|---|---|---|---|\n| 23 | **Redis** | `spring-boot-starter-data-redis` (redis.version 2.7.14) | `redis` ^4.6.0 |\n\n### Build, platform and tooling (not code libraries)\n\n| # | Tool | Version | Source |\n|---|---|---|---|\n| 24 | **Maven** (+ compiler/surefire plugins) | 3.8.1 | POM, reports |\n| 25 | **JDK / Java** | 11 (11.0.13) | POM, reports |\n| 26 | **Docker / Kubernetes / Helm** | 20.10.0 / 1.23.0 / 3.7.0 | reports |\n\nAlso mentioned: **Snyk** (vulnerability-scanning tool, reports only).\n\n---\n\n## Version conflicts and observations\n\n- ⚠️ **Spring Boot:** The POM uses **2.7.14**. All 35 reports say **2.6.3** and recommend upgrading to 2.7.0. The POM is already past that, so the reports look out of date.\n- **Apache Commons:** The reports say 3.11 and recommend 3.12. The POM leaves the version to Spring Boot 2.7.14 dependency management (≥ 3.12).\n- **Duplicated reports:** `dependency_item_1.md`–`dependency_item_35.md` have the same content except for the module number. They add no further dependencies beyond the ones from report 1.\n\n## Flat deduplicated name list\n\nApache Commons Lang3, Docker, ESLint, Express, H2, Helm, Hibernate / Spring Data JPA, Jackson, Java (JDK 11), Jest, JJWT, Joi, JUnit 5, Kubernetes, Lombok, Maven, Mockito, MySQL Connector/J, Nodemon, pg, Pino, Redis, SLF4J, Spring Boot, Spring Cloud, Spring Security, SpringDoc OpenAPI, TypeScript\n",
+      "artifactPath": "project_dependency_deduplication_list.md"
+    },
+    {
+      "mode": "proxy",
+      "event": "attempt_started",
+      "harness": "claude-code"
+    },
+    {
+      "mode": "proxy",
+      "event": "attempt_finished",
+      "harness": "claude-code",
+      "status": "completed",
+      "elapsedMs": 42641,
+      "artifact": "# Project Dependency Deduplication List\n\n## Sources\n\n| File | Type | Project |\n|------|------|---------|\n| `project_object_model.xml` | Maven POM (Java) | `com.example:backend-service` 1.0.0-SNAPSHOT |\n| `package_config.json` | npm package manifest (Node.js) | `message-broker` 1.6.9 |\n| `dependency_item_1.md` … `dependency_item_35.md` | Dependency reports (35 files) | Modules 1–35 |\n\nAll 35 `dependency_item_*.md` reports list the same dependencies, so together they add one set of entries.\n\n## Main Libraries and Frameworks (deduplicated)\n\n### Java / JVM\n\n| # | Library / Framework | Declared as | Found in | Version(s) |\n|---|---------------------|-------------|----------|------------|\n| 1 | **Spring Boot** | `spring-boot-starter-parent`, `spring-boot-starter-web`, `-data-jpa`, `-validation`, `-cache`, `-test` | POM, reports | 2.7.14 (POM), 2.6.3 (reports) |\n| 2 | **Spring Security** | `spring-boot-starter-security`, `spring-security-test` | POM, reports | Managed by Spring Boot |\n| 3 | **Spring Data Redis** | `spring-boot-starter-data-redis` | POM | 2.7.14 (`redis.version`) |\n| 4 | **Spring Cloud** | Spring Cloud | reports | 2021.0.1 |\n| 5 | **Hibernate** (JPA) | Hibernate; included by `spring-boot-starter-data-jpa` | reports, POM (transitive) | 5.4.0 (reports) |\n| 6 | **Jackson** | Jackson; `jjwt-jackson` | reports, POM | 2.13.0 (reports) |\n| 7 | **Apache Commons** (Lang3) | `commons-lang3`; Apache Commons | POM, reports | 3.11 (reports), managed in POM |\n| 8 | **MySQL Connector/J** | `mysql-connector-java` | POM | 8.0.33 |\n| 9 | **Lombok** | `lombok` (provided) | POM | 1.18.28 |\n| 10 | **SpringDoc OpenAPI** (Swagger UI) | `springdoc-openapi-ui` | POM | 1.7.0 |\n| 11 | **JJWT** (Java JWT) | `jjwt-api`, `jjwt-impl`, `jjwt-jackson` | POM | 0.11.5 |\n| 12 | **SLF4J** | Named as the logging framework that replaced the old one | reports | — |\n| 13 | **JUnit** (test) | JUnit; included by `spring-boot-starter-test` | reports, POM (transitive) | 5.8.0 (reports) |\n| 14 | **Mockito** (test) | Mockito; included by `spring-boot-starter-test` | reports, POM (transitive) | 4.0.0 (reports) |\n| 15 | **H2 Database** (test) | `h2` (test) | POM | Managed by Spring Boot |\n\n### Node.js\n\n| # | Library / Framework | Scope | Version |\n|---|---------------------|-------|---------|\n| 16 | **Express** | runtime | ^4.18.0 |\n| 17 | **pg** (PostgreSQL client) | runtime | ^8.8.0 |\n| 18 | **redis** (Node Redis client) | runtime | ^4.6.0 |\n| 19 | **Pino** (logger) | runtime | ^8.0.0 |\n| 20 | **Joi** (validation) | runtime | ^17.9.0 |\n| 21 | **Jest** | dev | ^29.0.0 |\n| 22 | **ESLint** | dev | ^8.0.0 |\n| 23 | **Nodemon** | dev | ^2.0.0 |\n| 24 | **TypeScript** | dev | ^5.0.0 |\n\n**Total: 24 unique libraries/frameworks** (15 Java, 9 Node.js)\n\n## Build, Platform and Infrastructure Tooling\n\nThese are tools and platforms rather than code libraries. They are listed separately for completeness.\n\n| Tool | Found in | Version |\n|------|----------|---------|\n| Maven (plus `spring-boot-maven-plugin`, `maven-compiler-plugin`, `maven-surefire-plugin`) | POM, reports | 3.8.1 (reports) |\n| JDK / Java | POM, reports | 11 (POM), 11.0.13 (reports) |\n| Docker | reports | 20.10.0 |\n| Kubernetes | reports | 1.23.0 |\n| Helm | reports | 3.7.0 |\n| Snyk (vulnerability scanning) | reports | — |\n\n## Notes\n\n- **How duplicates were merged:** Multiple artifacts from one framework count as one entry. For example, the Spring Boot parent and its starters are one entry, and the three JJWT artifacts are one entry. Libraries named in both the POM and the reports are also listed once.\n- **Spring Boot version mismatch:** The POM uses **2.7.14**, but the reports list **2.6.3** and recommend upgrading to 2.7.0. The POM appears to have been upgraded already.\n- **Two Redis clients:** Spring Data Redis (Java) and `redis` (Node.js) are separate libraries for separate projects, so both are listed.\n- **Undeclared dependency:** The `migrate` and `seed` scripts in `package_config.json` call **knex**, but knex is not listed in `dependencies` or `devDependencies`. It is therefore not counted above.\n- **Not counted:** Spring Cloud Config appears in the reports only as a recommendation (\"Evaluate…\"), not as a current dependency.\n",
+      "artifactPath": "project_dependency_deduplication_list.md"
+    },
+    {
+      "mode": "proxy",
+      "event": "attempt_started",
+      "harness": "codex"
+    },
+    {
+      "mode": "proxy",
+      "event": "attempt_finished",
+      "harness": "codex",
+      "status": "failed",
+      "elapsedMs": 9669
+    },
+    {
+      "mode": "proxy",
+      "event": "comparison_finished",
+      "completed": 2,
+      "failed": 1
+    }
+  ]
+}
