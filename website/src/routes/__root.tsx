@@ -25,8 +25,8 @@ function NotFoundComponent() {
       <p className="meta muted">Error 404 · Page not found</p>
       <h1>This page isn’t part of the publication</h1>
       <p>
-        The address may be mistyped, or the page may have moved. Issue 001 and the three planned experiments are all
-        reachable from the homepage.
+        The address may be mistyped, or the page may have moved. Issue 001 and the three planned
+        experiments are all reachable from the homepage.
       </p>
       <Link to="/" className="cta primary">
         Return home
@@ -113,6 +113,21 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  useEffect(() => {
+    if (location.hostname !== "harnessingtheloop.com" || document.getElementById("hlt-umami"))
+      return;
+    const script = document.createElement("script");
+    script.id = "hlt-umami";
+    script.src = "/analytics/script.js";
+    script.dataset["websiteId"] = "e7736929-83a8-4c0f-9dc4-40ba771b45d7";
+    script.dataset["hostUrl"] = `${location.origin}/analytics`;
+    script.dataset["domains"] = "harnessingtheloop.com";
+    script.dataset["excludeSearch"] = "true";
+    script.dataset["excludeHash"] = "true";
+    script.dataset["doNotTrack"] = "true";
+    document.head.append(script);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

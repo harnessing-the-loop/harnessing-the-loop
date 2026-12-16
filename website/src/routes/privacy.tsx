@@ -16,6 +16,12 @@ function PrivacyPage() {
         title="Privacy"
         lede="How Harnessing the Loop handles sign-in, comments, and experiment runs."
       />
+      <Section label="Site analytics" id="analytics">
+        <p>
+          We use self-hosted Umami to count pageviews and visits. We exclude URL query strings and
+          fragments from analytics and do not send sign-in identifiers or email addresses.
+        </p>
+      </Section>
       <Section label="Google sign-in" id="sign-in">
         <p>
           We request Google’s basic sign-in identifier to start a session and limit repeat comment
