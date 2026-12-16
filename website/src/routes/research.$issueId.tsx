@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { IssueComments } from "@/components/site/issue-comments";
 import { ArticleBody } from "@/components/site/article-body";
+import { FollowNewsletter } from "@/components/site/follow-newsletter";
 import { Arrow } from "@/components/site/icons";
 import { ReplicationPreview } from "@/components/site/replication-preview";
 import { PageHead, Section } from "@/components/site/page-head";
@@ -65,6 +66,8 @@ function IssuePage() {
       )}
 
       <ArticleBody markdown={issue.body} />
+
+      <FollowNewsletter />
 
       <Section label="Comments" id="issue-comments">
         <p>Share how you’d score this task or what you’d change about the experiment.</p>

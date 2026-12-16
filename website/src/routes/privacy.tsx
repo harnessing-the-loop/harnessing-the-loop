@@ -23,6 +23,13 @@ function PrivacyPage() {
           details do not appear in the comments.
         </p>
       </Section>
+      <Section label="Email newsletter" id="newsletter">
+        <p>
+          If you sign up by email, we keep your address and signup date to send future issues. We do
+          not display subscriber addresses. For removal requests, use the support address shown on
+          the Google consent screen.
+        </p>
+      </Section>
       <Section label="Comments" id="comments">
         <p>
           Comment text and posting dates are public and remain available after you sign out. For

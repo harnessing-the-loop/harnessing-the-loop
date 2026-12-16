@@ -103,3 +103,9 @@ Mount the persistent comments directory into the web pod and set
 state and posting limits are held in memory. Confirm the article and privacy
 page load, Google redirects back to the public domain, the comment form opens
 for a signed-in reader, and the runner reports ready before making a paid test.
+
+Email signup requires `HLT_NEWSLETTER_DIRECTORY` to point to a private, writable
+directory on persistent storage. The production web pod mounts the directory
+from the VPS. Each normalized address has one private JSON record with its
+signup date. The signup endpoint accepts addresses for future issues and has
+no email-sending integration.

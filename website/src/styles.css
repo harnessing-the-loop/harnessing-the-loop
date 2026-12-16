@@ -1563,3 +1563,20 @@ th:first-child {
   font: inherit;
   resize: vertical;
 }
+
+.newsletter-form label {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.newsletter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.newsletter-actions input[type="email"] {
+  flex: 1 1 15rem;
+  max-width: 24rem;
+  min-width: 0;
+}

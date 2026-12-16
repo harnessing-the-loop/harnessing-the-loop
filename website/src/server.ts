@@ -1,6 +1,7 @@
 import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
+import { handleNewsletter } from "./lib/newsletter.server";
 import { handleHostedExperiment } from "./lib/hosted-experiment.server";
 import { renderErrorPage } from "./lib/error-page";
 
@@ -51,6 +52,8 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const signup = await handleNewsletter(request);
+      if (signup) return signup;
       const experiment = await handleHostedExperiment(request);
       if (experiment) return experiment;
       const handler = await getServerEntry();

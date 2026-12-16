@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AgentLoopFigure } from "@/components/site/agent-loop-figure";
+import { FollowNewsletter } from "@/components/site/follow-newsletter";
 import { Arrow } from "@/components/site/icons";
 import { StatusLabel } from "@/components/site/status-label";
 import { EXPERIMENTS } from "@/content/experiments";
@@ -32,6 +33,8 @@ function Home() {
         </div>
         <AgentLoopFigure />
       </section>
+
+      <FollowNewsletter />
 
       <section className="section" aria-labelledby="program-title">
         <div className="section-head meta">
